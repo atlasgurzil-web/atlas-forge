@@ -28,3 +28,21 @@ document.querySelectorAll("[data-wa]").forEach((a) => {
   a.target = "_blank";
   a.rel = "noopener";
 });
+
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+if (motion.matches && "IntersectionObserver" in window) {
+  const enter = new IntersectionObserver((entries, observer) => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = entry.target;
+      observer.unobserve(item);
+      if (!motion.matches || entry.boundingClientRect.top < 0) continue;
+      item.style.setProperty("--delay", Math.min(order++, 2) * 75 + "ms");
+      item.classList.add("arrive");
+    }
+  });
+  document
+    .querySelectorAll(".project, .steps > div, .deal, #contact")
+    .forEach((item) => enter.observe(item));
+}

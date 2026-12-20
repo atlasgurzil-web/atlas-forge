@@ -918,3 +918,73 @@ footer.bar {
 .btn.wa:hover {
   color: white;
 }
+
+/* Signature sous le prix et entrée des réalisations */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 em {
+    position: relative;
+    display: inline-block;
+  }
+  .signature {
+    position: absolute;
+    width: 94%;
+    height: 0.14em;
+    left: 4%;
+    bottom: -0.09em;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .signature path {
+    stroke-dasharray: 1;
+    animation: draw-price 0.68s 0.16s cubic-bezier(0.22, 0.65, 0.35, 1) both;
+  }
+  .arrive {
+    animation: rise 0.52s var(--delay, 0ms) cubic-bezier(0.18, 0.8, 0.25, 1)
+      backwards;
+  }
+  .project .identity {
+    transition: translate 0.45s ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) {
+    .project:hover .identity {
+      translate: 0 -5px;
+    }
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        112deg,
+        transparent 34%,
+        #fff2 50%,
+        transparent 66%
+      );
+      transform: translateX(-100%);
+      pointer-events: none;
+    }
+    .project:hover .poster::before {
+      animation: reflection 0.85s ease-out;
+    }
+  }
+}
+@keyframes reflection {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes draw-price {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature {
+    display: none;
+  }
+}
