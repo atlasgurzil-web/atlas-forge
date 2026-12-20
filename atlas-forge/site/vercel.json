@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo Static site",
+  "buildCommand": "node build-flash.mjs",
+  "outputDirectory": "dist"
+}
